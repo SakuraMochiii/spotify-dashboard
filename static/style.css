@@ -1,0 +1,447 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #121212;
+    color: #fff;
+    min-height: 100vh;
+}
+
+a {
+    color: #1db954;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #181818;
+    border-bottom: 1px solid #282828;
+}
+
+.nav-left h2 {
+    color: #1db954;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-name {
+    color: #b3b3b3;
+}
+
+.back-link {
+    font-size: 1rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+    cursor: pointer;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.btn-spotify {
+    background: #1db954;
+    color: #fff;
+}
+
+.btn-small {
+    padding: 0.4rem 1rem;
+    background: #282828;
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+/* Login Page */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 1rem;
+}
+
+.login-container h1 {
+    font-size: 3rem;
+    color: #1db954;
+}
+
+.login-container p {
+    color: #b3b3b3;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Main Content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Time Range Selector */
+.time-range-selector {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-range {
+    padding: 0.5rem 1.2rem;
+    background: #282828;
+    color: #b3b3b3;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.btn-range.active {
+    background: #1db954;
+    color: #fff;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 3rem;
+}
+
+.section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #1db954;
+}
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    background: #181818;
+    border-radius: 8px;
+    padding: 1rem;
+    position: relative;
+    transition: background 0.3s;
+}
+
+.card:hover {
+    background: #282828;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+}
+
+.card .artist-img {
+    border-radius: 50%;
+}
+
+.rank {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    background: rgba(0, 0, 0, 0.7);
+    color: #1db954;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    z-index: 1;
+}
+
+.card-info h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-info p {
+    color: #b3b3b3;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-info .album-link {
+    font-size: 0.75rem;
+    color: #1db954;
+}
+
+.genres {
+    text-transform: capitalize;
+}
+
+.popularity {
+    color: #b3b3b3;
+    font-size: 0.8rem;
+}
+
+/* Recently Played */
+.recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.recent-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: #181818;
+    border-radius: 6px;
+    transition: background 0.3s;
+}
+
+.recent-item:hover {
+    background: #282828;
+}
+
+.recent-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.recent-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.recent-info strong {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recent-info span {
+    color: #b3b3b3;
+    font-size: 0.85rem;
+}
+
+.recent-item .album-link {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+
+/* Album Detail */
+.album-detail {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.album-header {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.album-cover {
+    width: 280px;
+    height: 280px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.album-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.album-meta h1 {
+    font-size: 2rem;
+}
+
+.album-artists {
+    font-size: 1.2rem;
+    color: #b3b3b3;
+}
+
+.album-meta p {
+    color: #b3b3b3;
+}
+
+/* Tracklist */
+.tracklist {
+    display: flex;
+    flex-direction: column;
+}
+
+.track-row {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid #282828;
+    gap: 1rem;
+}
+
+.track-row:hover {
+    background: #1a1a1a;
+}
+
+.track-num {
+    color: #b3b3b3;
+    width: 2rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.track-name {
+    flex: 1;
+}
+
+.track-duration {
+    color: #b3b3b3;
+    flex-shrink: 0;
+}
+
+/* Nav Tabs */
+.nav-center {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-tab {
+    padding: 0.5rem 1rem;
+    color: #b3b3b3;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.nav-tab:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-tab.active {
+    background: #1db954;
+    color: #fff;
+}
+
+/* Seeds */
+.seeds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.seed-tag {
+    background: #282828;
+    color: #b3b3b3;
+    padding: 0.4rem 0.8rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    border: 1px solid #383838;
+}
+
+.seed-tag.artist-seed {
+    border-color: #1db954;
+    color: #1db954;
+}
+
+.seeds-subtitle {
+    color: #686868;
+    font-size: 0.8rem;
+    margin-top: 0.75rem;
+}
+
+/* Recommendation Cards */
+.rec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.rec-card {
+    background: #181818;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: background 0.3s;
+}
+
+.rec-card:hover {
+    background: #282828;
+}
+
+.rec-card iframe {
+    display: block;
+    border-radius: 8px;
+}
+
+.rec-card-footer {
+    padding: 0.5rem 0.75rem;
+}
+
+.rec-card-footer .album-link {
+    font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .album-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .album-cover {
+        width: 200px;
+        height: 200px;
+    }
+
+    nav {
+        padding: 0.75rem 1rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+}

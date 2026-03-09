@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <h2>Spotify Dashboard</h2>
+        </div>
+        <div class="nav-center">
+            <a href="{{ url_for('dashboard') }}" class="nav-tab active">Dashboard</a>
+            <a href="{{ url_for('recommendations') }}" class="nav-tab">Recommendations</a>
+        </div>
+        <div class="nav-right">
+            <span class="user-name">{{ user['display_name'] }}</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-small">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="time-range-selector">
+            {% for key, label in range_labels.items() %}
+            <a href="{{ url_for('dashboard', time_range=key) }}"
+               class="btn btn-range {% if time_range == key %}active{% endif %}">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <section class="section">
+            <h2>Your Top Tracks</h2>
+            <div class="card-grid">
+                {% for track in top_tracks %}
+                <div class="card">
+                    <div class="rank">#{{ loop.index }}</div>
+                    {% if track['album']['images'] %}
+                    <img src="{{ track['album']['images'][0]['url'] }}" alt="{{ track['album']['name'] }}">
+                    {% endif %}
+                    <div class="card-info">
+                        <h3>{{ track['name'] }}</h3>
+                        <p>{{ track['artists'] | map(attribute='name') | join(', ') }}</p>
+                        <a href="{{ url_for('album_detail', album_id=track['album']['id']) }}" class="album-link">
+                            {{ track['album']['name'] }}
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Your Top Artists</h2>
+            <div class="card-grid">
+                {% for artist in top_artists %}
+                <div class="card">
+                    <div class="rank">#{{ loop.index }}</div>
+                    {% if artist['images'] %}
+                    <img src="{{ artist['images'][0]['url'] }}" alt="{{ artist['name'] }}" class="artist-img">
+                    {% endif %}
+                    <div class="card-info">
+                        <h3>{{ artist['name'] }}</h3>
+                        {% if artist.get('genres') %}
+                        <p class="genres">{{ artist['genres'][:3] | join(', ') }}</p>
+                        {% endif %}
+                        <p class="popularity">Popularity: {{ artist['popularity'] }}/100</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Recently Played</h2>
+            <div class="recent-list">
+                {% for item in recent_tracks %}
+                <div class="recent-item">
+                    {% if item['track']['album']['images'] %}
+                    <img src="{{ item['track']['album']['images'][-1]['url'] }}" alt="{{ item['track']['album']['name'] }}" class="recent-img">
+                    {% endif %}
+                    <div class="recent-info">
+                        <strong>{{ item['track']['name'] }}</strong>
+                        <span>{{ item['track']['artists'] | map(attribute='name') | join(', ') }}</span>
+                    </div>
+                    <a href="{{ url_for('album_detail', album_id=item['track']['album']['id']) }}" class="album-link">
+                        {{ item['track']['album']['name'] }}
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

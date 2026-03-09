@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ album['name'] }} - Spotify Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="{{ url_for('dashboard') }}" class="back-link">Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="album-detail">
+            <div class="album-header">
+                {% if album['images'] %}
+                <img src="{{ album['images'][0]['url'] }}" alt="{{ album['name'] }}" class="album-cover">
+                {% endif %}
+                <div class="album-meta">
+                    <h1>{{ album['name'] }}</h1>
+                    <p class="album-artists">{{ album['artists'] | map(attribute='name') | join(', ') }}</p>
+                    <p>Released: {{ album['release_date'] }}</p>
+                    <p>Tracks: {{ album['total_tracks'] }}</p>
+                    <p>Label: {{ album['label'] }}</p>
+                    {% if album.get('genres') %}
+                    <p>Genres: {{ album['genres'] | join(', ') }}</p>
+                    {% endif %}
+                    <p>Popularity: {{ album['popularity'] }}/100</p>
+                    <a href="{{ album['external_urls']['spotify'] }}" target="_blank" class="btn btn-spotify">
+                        Open in Spotify
+                    </a>
+                </div>
+            </div>
+
+            <h2>Tracklist</h2>
+            <div class="tracklist">
+                {% for track in album['tracks']['items'] %}
+                <div class="track-row">
+                    <span class="track-num">{{ track['track_number'] }}</span>
+                    <span class="track-name">{{ track['name'] }}</span>
+                    <span class="track-duration">
+                        {{ (track['duration_ms'] // 60000) }}:{{ '%02d' | format((track['duration_ms'] % 60000) // 1000) }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

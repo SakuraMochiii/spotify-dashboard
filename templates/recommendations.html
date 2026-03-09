@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations - Spotify Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <h2>Spotify Dashboard</h2>
+        </div>
+        <div class="nav-center">
+            <a href="{{ url_for('dashboard') }}" class="nav-tab">Dashboard</a>
+            <a href="{{ url_for('recommendations') }}" class="nav-tab active">Recommendations</a>
+        </div>
+        <div class="nav-right">
+            <span class="user-name">{{ user['display_name'] }}</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-small">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="time-range-selector">
+            {% for key, label in range_labels.items() %}
+            <a href="{{ url_for('recommendations', time_range=key) }}"
+               class="btn btn-range {% if time_range == key %}active{% endif %}">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <section class="section">
+            <h2>Based On Your Top Artists</h2>
+            <div class="seeds">
+                {% for artist in seed_artists %}
+                <span class="seed-tag artist-seed">{{ artist['name'] }}</span>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Recommended For You</h2>
+            <div class="rec-grid">
+                {% for track in recommendations %}
+                <div class="rec-card">
+                    <iframe
+                        src="https://open.spotify.com/embed/track/{{ track['id'] }}?utm_source=generator&theme=0"
+                        width="100%"
+                        height="152"
+                        frameBorder="0"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy">
+                    </iframe>
+                    <div class="rec-card-footer">
+                        <a href="{{ url_for('album_detail', album_id=track['album']['id']) }}" class="album-link">
+                            {{ track['album']['name'] }}
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

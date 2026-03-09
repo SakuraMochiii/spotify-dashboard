@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Dashboard - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Spotify Dashboard</h1>
+        <p>View your top tracks, artists, and album details.</p>
+        <a href="{{ url_for('login') }}" class="btn btn-spotify">Log in with Spotify</a>
+    </div>
+</body>
+</html>
